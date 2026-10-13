@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-27T23:30:26.687027-03:00 by Eclipse SUMO sumo 1.27.1
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="simulacoes/configs/../../mapa/backup/mapa.net.xml"/>
+        <route-files value="simulacoes/configs/../rotas/pico.rou.xml,simulacoes/configs/../rotas/pedestres_pico.rou.xml"/>
+        <additional-files value="simulacoes/configs/../../mapa/backup/bairros.taz.xml,simulacoes/configs/../../mapa/backup/bairros.add.xml,simulacoes/configs/../../mapa/backup/pontos_onibus.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="simulacoes/configs/../outputs/pico/rodada_01.xml"/>
+    </output>
+
+    <time>
+        <begin value="25200"/>
+        <end value="28800"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <ignore-route-errors value="true"/>
+        <time-to-teleport value="90"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="46327"/>
+    </traci_server>
+
+    <gui_only>
+        <gui-settings-file value="simulacoes/configs/viewsettings.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+</tripinfos>

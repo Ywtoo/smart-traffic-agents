@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-28T08:12:25.510102-03:00 by Eclipse SUMO GUI 1.27.1
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../../mapa/backup/mapa.net.xml"/>
+        <route-files value="D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../rotas/normal.rou.xml,D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../rotas/pedestres_normal.rou.xml"/>
+        <additional-files value="D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../../mapa/backup/bairros.taz.xml,D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../../mapa/backup/bairros.add.xml,D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../../mapa/backup/pontos_onibus.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\../outputs/normal/rodada_01.xml"/>
+    </output>
+
+    <time>
+        <begin value="25200"/>
+        <end value="28800"/>
+        <step-length value="0.2"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <ignore-route-errors value="true"/>
+        <time-to-teleport value="90"/>
+    </processing>
+
+    <gui_only>
+        <gui-settings-file value="D:\Program Files\Programming\smart-traffic-agents\simulacoes\configs\viewsettings.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+</tripinfos>

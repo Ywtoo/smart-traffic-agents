@@ -292,27 +292,35 @@ def salvar_arquivo_trips(caminho_arquivo, multiplicador_volume=1.0, clima_chuva=
     Gera um .trips.xml com fromTaz/toTaz. Este arquivo NÃO é a rota final:
     precisa passar pelo duarouter (--with-taz) pra virar .rou.xml roteado.
     Toda viagem é entre dois TAZ diferentes — nunca o == d.
+
+    Chegadas: processo de POISSON por par O-D. Em vez de espalhar os veículos
+    uniformemente, sorteamos intervalos entre chegadas ~ Exponencial(λ), com
+    λ = volume_ajustado veic/h / 3600 (veic/s). Consequência: rajadas
+    ("ondas" de chegada) e vales, como no tráfego real — é isso que o h(n)
+    do controlador tenta antecipar.
     """
     os.makedirs(os.path.dirname(os.path.abspath(caminho_arquivo)), exist_ok=True)
     bloco_veiculos = construir_bloco_veiculos(clima_chuva=clima_chuva)
 
-    janela_horas = (segundo_fim - segundo_inicio) / 3600.0
     total_trips = 0
     trips_todos = []  # (depart, linha_xml)
 
     for origem, destino, volume_base in VIAGENS_CALIBRADAS:
         assert origem != destino, "regra violada: viagem dentro do mesmo TAZ"
         volume_ajustado = max(1, int(round(volume_base * multiplicador_volume)))
-        qtd_veiculos = max(1, int(round(volume_ajustado * janela_horas)))
+        lambda_por_seg = volume_ajustado / 3600.0  # média de chegadas por segundo
 
-        for i in range(qtd_veiculos):
-            depart = segundo_inicio + random.random() * (segundo_fim - segundo_inicio)
+        i = 0
+        depart = segundo_inicio + random.expovariate(lambda_por_seg)
+        while depart < segundo_fim:
+            i += 1
             total_trips += 1
             trips_todos.append((
                 depart,
                 f'    <trip id="v_{origem}_{destino}_{i}" type="mix" '
                 f'fromTaz="{origem}" toTaz="{destino}" depart="{depart:.2f}"/>'
             ))
+            depart += random.expovariate(lambda_por_seg)
 
     trips_todos.sort(key=lambda x: x[0])  # SUMO exige ordem por depart
 
