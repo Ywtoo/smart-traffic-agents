@@ -121,7 +121,7 @@ def rodar(cenario: Path, gui=False, duracao=None, saida=None, resumo=None):
     resumo.parent.mkdir(parents=True, exist_ok=True)
     comando = [
         sumolib.checkBinary("sumo-gui" if gui else "sumo"),
-        "-c", str(cenario), "--end", str(fim),
+        "-c", str(cenario), "--end", str(fim), "--threads", "6",
         "--tripinfo-output", str(saida), "--tripinfo-output.write-unfinished", "true",
         "--no-step-log", "true",
     ]

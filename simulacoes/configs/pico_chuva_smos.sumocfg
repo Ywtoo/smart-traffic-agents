@@ -12,6 +12,7 @@
         <step-length value="1.0"/>
     </time>
     <processing>
+        <threads value="6"/>
         <ignore-route-errors value="true"/>
         <time-to-teleport value="90"/>
         <lateral-resolution value="0.8"/>

@@ -169,7 +169,7 @@ python scripts/rodar_smos.py --cenario simulacoes/configs/pico_smos.sumocfg --gu
 
 Cada categoria salva `tripinfo.xml` e `tripinfo.smos.json` em `simulacoes/outputs/smos/<categoria>/`. O JSON registra quantos semáforos foram controlados e quantas trocas cada agente realizou. Os arquivos são substituídos na próxima execução da mesma categoria; use `--saida outro.xml` e, opcionalmente, `--resumo outro.json` para guardar rodadas separadas. O controlador cria as pastas automaticamente. Os cenários SMOS usam passos de 1 s e mantêm os horários, rotas e condições climáticas das categorias originais.
 
-Os testes de segurança das transições, prioridade de emergência e leitura de sensores podem ser executados com `python -m unittest discover -s tests -v`.
+Todos os arquivos `.sumocfg` definem seis threads, incluindo os cenários convencionais, `radar_novo` e SMOS, quando abertos diretamente no SUMO. Os controladores TraCI também passam `--threads 6` ao iniciar a simulação. Isso habilita a simulação paralela de CPU suportada pelo SUMO. Os testes de segurança das transições, prioridade de emergência e leitura de sensores podem ser executados com `python -m unittest discover -s tests -v`.
 
 ### Passo 3: Gerar os Arquivos de Rotas, Fluxos e Pedestres
 

@@ -191,7 +191,7 @@ def iniciar(cenario: str, usar_gui: bool, saida: str) -> None:
     os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)
     # --tripinfo-output sobrescreve o do .sumocfg: resultados dos agentes vão
     # para uma pasta própria e nunca pisam nas rodadas antigas do grupo.
-    traci.start([somador, "-c", cenario, "--step-length", str(PASSO),
+    traci.start([somador, "-c", cenario, "--threads", "6", "--step-length", str(PASSO),
                  "--time-to-teleport", "180", "--tripinfo-output", saida])
 
 
