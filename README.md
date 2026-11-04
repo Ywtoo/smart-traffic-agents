@@ -123,6 +123,54 @@ Lê o arquivo bruto do OpenStreetMap e gera a rede viária tratada:
 
 ---
 
+### Ambiente Python com SUMO (Linux)
+
+O pacote `eclipse-sumo` instala os executáveis `sumo`, `sumo-gui` e `duarouter` junto das bibliotecas Python:
+
+```bash
+python3 -m venv --copies .venv-sumo
+source .venv-sumo/bin/activate
+python -m pip install -r requirements.txt
+sumo-gui -c simulacoes/configs/pico.sumocfg
+```
+
+Ative o ambiente em cada terminal antes de executar os scripts. Se usar o SUMO pelo Flatpak, libere o acesso à pasta do projeto em `/mnt/hdd`:
+
+```bash
+flatpak override --user --filesystem=/mnt/hdd/Programming/smart-traffic-agents org.eclipse.sumo
+```
+
+### Executar nossos agentes inteligentes (SMOS)
+
+Os agentes de `simulacoes/rotas/smos_agents.py` agora controlam os semáforos reais da rede via TraCI. O controlador lê as fases e os movimentos de cada semáforo, mede espera de veículos e pedestres e aplica as decisões da Central. As trocas respeitam verde mínimo de 10 s, limite de 60 s para escolher a próxima fase e os intervalos de amarelo e limpeza da rede (pelo menos 3 s e 1 s).
+
+O controlador instala automaticamente as dependências de `requirements.txt` caso faltem no Python usado para executá-lo. Também é possível ativar o ambiente local antes de rodar, para manter as dependências isoladas:
+
+| Categoria | Configuração | Comando para iniciar os agentes e a janela SUMO |
+| --- | --- | --- |
+| Normal | `simulacoes/configs/normal_smos.sumocfg` | `python scripts/rodar_smos.py --categoria normal --gui` |
+| Pico | `simulacoes/configs/pico_smos.sumocfg` | `python scripts/rodar_smos.py --categoria pico --gui` |
+| Pico com chuva | `simulacoes/configs/pico_chuva_smos.sumocfg` | `python scripts/rodar_smos.py --categoria pico_chuva --gui` |
+| Superpico | `simulacoes/configs/superpico_smos.sumocfg` | `python scripts/rodar_smos.py --categoria superpico --gui` |
+
+**Abrir um `.sumocfg` diretamente no SUMO carrega o cenário com os programas da rede; os agentes Python só ficam ativos ao iniciar pelo controlador acima.** As configurações `radar_novo` continuam usando o controle atuado do SUMO, separado do SMOS.
+
+Para executar sem janela, omita `--gui`. Para um teste de dois minutos simulados:
+
+```bash
+python scripts/rodar_smos.py --categoria normal --duracao 120
+```
+
+Também é possível selecionar o arquivo explicitamente:
+
+```bash
+python scripts/rodar_smos.py --cenario simulacoes/configs/pico_smos.sumocfg --gui
+```
+
+Cada categoria salva `tripinfo.xml` e `tripinfo.smos.json` em `simulacoes/outputs/smos/<categoria>/`. O JSON registra quantos semáforos foram controlados e quantas trocas cada agente realizou. Os arquivos são substituídos na próxima execução da mesma categoria; use `--saida outro.xml` e, opcionalmente, `--resumo outro.json` para guardar rodadas separadas. O controlador cria as pastas automaticamente. Os cenários SMOS usam passos de 1 s e mantêm os horários, rotas e condições climáticas das categorias originais.
+
+Os testes de segurança das transições, prioridade de emergência e leitura de sensores podem ser executados com `python -m unittest discover -s tests -v`.
+
 ### Passo 3: Gerar os Arquivos de Rotas, Fluxos e Pedestres
 
 Gera os arquivos de trips e os roteadores na pasta `simulacoes/rotas/`, e também as rotas de pedestres:

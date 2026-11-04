@@ -43,18 +43,6 @@
         <phase state="rrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
         <param key="max-gap" value="3.0"/>
     </tlLogic>
-    <tlLogic id="4436591891" type="actuated" programID="adaptativo_smtt" offset="0">
-        <phase state="rrrGGGrrrGrr" duration="33.0" minDur="5.0" maxDur="66.0"/>
-        <phase state="rrrGGGrrrrrr" duration="6.0" minDur="5.0" maxDur="60.0"/>
-        <phase state="rrryyyrrrrrr" duration="6.0" minDur="5.0" maxDur="60.0"/>
-        <phase state="gGGrrrrrrrrG" duration="33.0" minDur="5.0" maxDur="66.0"/>
-        <phase state="gGGrrrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <phase state="yyyrrrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <phase state="rrrrrrgGGGGr" duration="19.0" minDur="19.0" maxDur="19.0"/>
-        <phase state="rrrrrrgGGrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
-        <phase state="rrrrrryyyrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <param key="max-gap" value="3.0"/>
-    </tlLogic>
     <tlLogic id="7049424909" type="actuated" programID="adaptativo_smtt" offset="0">
         <phase state="GGrr" duration="80.0" minDur="5.0" maxDur="160.0"/>
         <phase state="yyrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
@@ -183,19 +171,6 @@
         <phase state="rrrrryyyyrrrrryyyyrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
         <param key="max-gap" value="3.0"/>
     </tlLogic>
-    <tlLogic id="cluster_10537158931_1868072268_2960449217_5541236777_#1more" type="actuated" programID="adaptativo_smtt" offset="0">
-        <phase state="rrrrrgGGgggrrrrrGGGGggGrrrrrr" duration="39.0" minDur="5.0" maxDur="78.0"/>
-        <phase state="rrrrrgGGgggrrrrrGGGGggrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <phase state="rrrrryyygggrrrrryyyyggrrrrrrr" duration="39.0" minDur="5.0" maxDur="78.0"/>
-        <phase state="rrrrrrrrGGGrrrrrrrrrGGrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <phase state="rrrrrrrryyyrrrrrrrrryyrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <phase state="gGgggrrrrrrGGGggrrrrrrrGrrrGG" duration="23.0" minDur="23.0" maxDur="23.0"/>
-        <phase state="gGgggrrrrrrGGGggrrrrrrrrrrrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
-        <phase state="yyyyyrrrrrryyyyyrrrrrrrrrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
-        <phase state="rrrrrrrrrrrrrrrrrrrrrrGGGGGGG" duration="5.0" minDur="5.0" maxDur="5.0"/>
-        <phase state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
-        <param key="max-gap" value="3.0"/>
-    </tlLogic>
     <tlLogic id="cluster_1118076206_1484235765_2401034241" type="actuated" programID="adaptativo_smtt" offset="0">
         <phase state="rrrrGGGGGggggGGGgggGrrrr" duration="39.0" minDur="5.0" maxDur="78.0"/>
         <phase state="rrrrGGGGGggggGGGgggrrrrr" duration="6.0" minDur="6.0" maxDur="6.0"/>
@@ -249,15 +224,6 @@
         <phase state="yyyyrrrryyyrrrryrrrrr" duration="4.0" minDur="5.0" maxDur="60.0"/>
         <phase state="rrrrrrrrrrrrrrrrrrGGG" duration="5.0" minDur="5.0" maxDur="5.0"/>
         <phase state="rrrrrrrrrrrrrrrrrrrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
-        <param key="max-gap" value="3.0"/>
-    </tlLogic>
-    <tlLogic id="cluster_1460629652_5541183335" type="actuated" programID="adaptativo_smtt" offset="0">
-        <phase state="gGGgGGrrrrrrrG" duration="40.0" minDur="5.0" maxDur="80.0"/>
-        <phase state="gGGgGGrrrrrrrr" duration="5.0" minDur="5.0" maxDur="60.0"/>
-        <phase state="yyyyyyrrrrrrrr" duration="40.0" minDur="5.0" maxDur="80.0"/>
-        <phase state="rrrrrrggGGGGGr" duration="5.0" minDur="5.0" maxDur="60.0"/>
-        <phase state="rrrrrrggGrrrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
-        <phase state="rrrrrryyyrrrrr" duration="5.0" minDur="5.0" maxDur="5.0"/>
         <param key="max-gap" value="3.0"/>
     </tlLogic>
     <tlLogic id="cluster_1484235690_2401034239_5850113036_962701456" type="actuated" programID="adaptativo_smtt" offset="0">
