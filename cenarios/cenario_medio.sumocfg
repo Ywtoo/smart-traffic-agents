@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="../mapa/mapa.net.xml"/>
+        <route-files value="rotas_medio_comum.rou.xml,rotas_medio_emerg.rou.xml"/>
+        <additional-files value="../mapa/bairros.add.xml,../mapa/bairros.taz.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+    </time>
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+</configuration>
