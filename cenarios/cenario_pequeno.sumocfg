@@ -12,4 +12,8 @@
     <processing>
         <time-to-teleport value="300"/>
     </processing>
+    <routing>
+        <device.rerouting.probability value="0.75"/>
+        <device.rerouting.period value="60"/>
+    </routing>
 </configuration>

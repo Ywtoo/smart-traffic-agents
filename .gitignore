@@ -53,3 +53,4 @@ Thumbs.db
 *.tmp
 *.bak
 benchmark/resultados
+simulacoes/resultados

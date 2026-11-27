@@ -7,6 +7,8 @@ T ?= 3600
 S ?= 1
 PYTHON ?= python3
 J ?= 1
+GUI ?= 0
+DELAY ?= 40
 W ?=
 H ?=
 G ?=
@@ -53,6 +55,14 @@ $(error D recebe 3 posições: modo contingência verde-arterial verde-transvers
 endif
 endif
 
+Q ?=
+
+ifneq ($(strip $(Q)),)
+ifneq ($(words $(Q)),2)
+$(error Q recebe 2 posições: queue-threshold queue-weight; use - para manter um padrão)
+endif
+endif
+
 CENARIO_NOME_min = pequeno
 CENARIO_NOME_mid = medio
 CENARIO_NOME_max = maximo
@@ -61,6 +71,7 @@ MODO_NOME_m1 = 1_Tempo_Fixo
 MODO_NOME_m2 = 2_Inteligente_SUMO
 MODO_NOME_m3 = 3_Nossos_Agentes_SMOS
 MODO_OPT = $(if $(filter all,$(M)),,--apenas-modo $(MODO_NOME_$(M)))
+GUI_OPT = $(if $(filter 1,$(GUI)),--gui --delay $(DELAY),)
 
 arg = $(if $(filter-out -,$(strip $(2))),--$(1) $(2))
 SMOS_OPT = $(call arg,alpha,$(word 1,$(W))) $(call arg,beta,$(word 2,$(W))) \
@@ -70,6 +81,7 @@ SMOS_OPT = $(call arg,alpha,$(word 1,$(W))) $(call arg,beta,$(word 2,$(W))) \
 	$(call arg,yellow-time,$(word 3,$(G))) $(call arg,flow-bonus,$(word 1,$(F))) \
 	$(call arg,max-platoon,$(word 2,$(F))) $(call arg,idle-h-damping,$(word 3,$(F))) \
 	$(call arg,green-wave-dist,$(word 1,$(E))) $(call arg,green-wave-max-tls,$(word 2,$(E))) \
+	$(call arg,queue-threshold,$(word 1,$(Q))) $(call arg,queue-weight,$(word 2,$(Q))) \
 	$(call arg,degradation-mode,$(word 1,$(D))) $(call arg,fixed-arterial,$(word 2,$(D))) \
 	$(call arg,fixed-cross,$(word 3,$(D)))
 
@@ -98,4 +110,4 @@ setup:
 	$(PYTHON) -m pip install -r requirements.txt
 
 sim:
-	$(PYTHON) -m benchmark.benchmark --cenarios cenarios --semaforos-sumo mapa/semaforos_adaptativos.add.xml --saida benchmark/resultados --num-seeds $(S) --duracao $(T) --jobs $(J) $(CENARIO_OPT) $(MODO_OPT) $(SMOS_OPT)
+	$(PYTHON) -m benchmark.benchmark --cenarios cenarios --semaforos-sumo mapa/semaforos_adaptativos.add.xml --saida benchmark/resultados --num-seeds $(S) --duracao $(T) --jobs $(J) $(CENARIO_OPT) $(MODO_OPT) $(GUI_OPT) $(SMOS_OPT)
