@@ -18,10 +18,12 @@ Exemplos de uso a partir da raiz do projeto:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 import csv
 from dataclasses import asdict, dataclass
 from datetime import datetime
 import json
+import multiprocessing
 from pathlib import Path
 import re
 import statistics
@@ -629,6 +631,7 @@ def rodar_simulacao(
     duracao_max: float,
     seed: int,
     smos_params: SMOSParams,
+    mostrar_progresso: bool = True,
 ) -> Dict[str, Any]:
     pasta_xmls.mkdir(parents=True, exist_ok=True)
     prefixo = f"{nome_cenario}__{nome_controlador}__seed{seed}"
@@ -696,6 +699,7 @@ def rodar_simulacao(
 
     delta_t = float(traci.simulation.getDeltaT())
     proxima_amostra_fila = 0.0
+    proximo_progresso = 0.0
     soma_filas_passo = 0.0
     amostras_fila = 0
 
@@ -708,6 +712,10 @@ def rodar_simulacao(
                 central_smos.step(delta_t, traci)
 
             tempo_atual = float(traci.simulation.getTime())
+            if mostrar_progresso and tempo_atual >= proximo_progresso:
+                pct = min(100.0, 100.0 * tempo_atual / duracao_max)
+                print(f"\r    Progresso: {pct:5.1f}% ({tempo_atual:.0f}/{duracao_max:.0f}s)", end="", flush=True)
+                proximo_progresso = tempo_atual + 10.0
             if tempo_atual >= proxima_amostra_fila:
                 soma_filas_passo += sum(
                     traci.lane.getLastStepHaltingNumber(l_id) for l_id in faixas_monitoradas
@@ -717,6 +725,8 @@ def rodar_simulacao(
     except traci.exceptions.FatalTraCIError:
         print(" [Aviso] Janela fechada manualmente durante a execução.")
     finally:
+        if mostrar_progresso:
+            print()
         try:
             traci.close()
         except Exception:
@@ -1043,6 +1053,12 @@ def criar_parser() -> argparse.ArgumentParser:
     parser.add_argument("--gui", action="store_true", help="Abre a interface gráfica sumo-gui")
     parser.add_argument("--delay", type=int, default=40, help="Delay visual em ms quando --gui estiver ativo")
     parser.add_argument("--duracao", type=float, default=3600.0, help="Tempo máximo simulado em segundos")
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help="Número máximo de simulações independentes simultâneas (padrão 1)",
+    )
     parser.add_argument("--apenas-cenario", type=str, default=None, help="Filtra um cenário (ex.: pequeno, medio, maximo)")
     parser.add_argument("--apenas-modo", type=str, default=None, help="Filtra um controlador (ex.: 3_Nossos_Agentes_SMOS)")
 
@@ -1096,6 +1112,10 @@ def criar_parser() -> argparse.ArgumentParser:
 def main() -> None:
     parser = criar_parser()
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs precisa ser pelo menos 1")
+    if args.gui and args.jobs > 1:
+        parser.error("--jobs maior que 1 não é compatível com --gui")
 
     smos_params = montar_smos_params(args)
     seeds = resolver_seeds(args)
@@ -1115,7 +1135,7 @@ def main() -> None:
           f"T={smos_params.prediction_horizon_T}s, spillback={smos_params.spillback_threshold}, "
           f"margin={smos_params.switch_margin}, flow_bonus={smos_params.active_flow_bonus_per_vehicle}\n")
 
-    resultados: List[Dict[str, Any]] = []
+    tarefas: List[Dict[str, Any]] = []
     for nome_cen, info in PERFIS_CENARIOS.items():
         if args.apenas_cenario and args.apenas_cenario.lower() not in nome_cen.lower():
             continue
@@ -1129,21 +1149,56 @@ def main() -> None:
                 continue
 
             for seed in seeds:
-                res = rodar_simulacao(
-                    nome_cenario=nome_cen,
-                    caminho_cfg=caminho_cfg,
-                    lambda_art=info["lambda_art"],
-                    lambda_transv=info["lambda_transv"],
-                    nome_controlador=ctrl,
-                    pasta_xmls=pasta_xmls,
-                    arq_semaforos_sumo=args.semaforos_sumo,
-                    usar_gui=args.gui,
-                    delay_ms=args.delay,
-                    duracao_max=args.duracao,
-                    seed=seed,
-                    smos_params=smos_params,
+                tarefas.append(
+                    {
+                        "nome_cenario": nome_cen,
+                        "caminho_cfg": caminho_cfg,
+                        "lambda_art": info["lambda_art"],
+                        "lambda_transv": info["lambda_transv"],
+                        "nome_controlador": ctrl,
+                        "pasta_xmls": pasta_xmls,
+                        "arq_semaforos_sumo": args.semaforos_sumo,
+                        "usar_gui": args.gui,
+                        "delay_ms": args.delay,
+                        "duracao_max": args.duracao,
+                        "seed": seed,
+                        "smos_params": smos_params,
+                    }
                 )
-                resultados.append(res)
+
+    resultados: List[Dict[str, Any]] = []
+    num_workers = min(args.jobs, len(tarefas)) if tarefas else 1
+    if num_workers <= 1:
+        for tarefa in tarefas:
+            resultados.append(rodar_simulacao(**tarefa))
+    else:
+        print(f"Executando {len(tarefas)} simulações com até {num_workers} processos em paralelo.")
+        resultados_por_indice: List[Optional[Dict[str, Any]]] = [None] * len(tarefas)
+        contexto = multiprocessing.get_context("spawn")
+        with ProcessPoolExecutor(max_workers=num_workers, mp_context=contexto) as executor:
+            futuros = {
+                executor.submit(rodar_simulacao, **{**tarefa, "mostrar_progresso": False}): indice
+                for indice, tarefa in enumerate(tarefas)
+            }
+            pendentes = set(futuros)
+            concluidas = 0
+            while pendentes:
+                finalizadas, pendentes = wait(
+                    pendentes, timeout=10.0, return_when=FIRST_COMPLETED
+                )
+                if not finalizadas:
+                    print(f"Simulações concluídas: {concluidas}/{len(tarefas)}; restantes em execução.")
+                    continue
+                for futuro in finalizadas:
+                    indice = futuros[futuro]
+                    resultados_por_indice[indice] = futuro.result()
+                    concluidas += 1
+                    tarefa = tarefas[indice]
+                    print(
+                        f"Concluídas {concluidas}/{len(tarefas)}: "
+                        f"{tarefa['nome_cenario']} | {tarefa['nome_controlador']} | seed={tarefa['seed']}"
+                    )
+        resultados = [resultado for resultado in resultados_por_indice if resultado is not None]
 
     if resultados:
         salvar_e_imprimir(
