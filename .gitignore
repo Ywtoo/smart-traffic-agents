@@ -1,8 +1,55 @@
-scripts/__pycache__
-.qoder
+# ==============================================================================
+# Python — Bytecode, caches e pacotes
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==============================================================================
+# Ambientes virtuais
+# ==============================================================================
 .venv/
-.venv-sumo/
-simulacoes/rotas/__pycache__/
-simulacoes/outputs/smos/*/*.xml
-simulacoes/outputs/smos/*/*.json
-tests/__pycache__/
+venv/
+env/
+ENV/
+
+# ==============================================================================
+# SUMO — XMLs pesados de saída de simulações, logs e temporários
+# ==============================================================================
+benchmark/resultados/**/xmls/
+benchmark/resultados/tripinfo_*.xml
+benchmark/resultados/summary_*.xml
+tripinfo_*.xml
+summary_*.xml
+emissions_*.xml
+fcd_*.xml
+queue_*.xml
+detector_*.xml
+trips_temp.xml
+resultados_3x3/
+*.sumo.log
+*.log
+mapa/backup/
+
+# ==============================================================================
+# IDEs, editores e Sistema Operacional
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+benchmark/resultados
